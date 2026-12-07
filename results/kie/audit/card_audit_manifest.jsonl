@@ -1,0 +1,21 @@
+{"id": "card_1_20", "q": "What is the END in the image?", "gt": "2036-12-20", "nc": "2 0 ", "b2": "2036-11-20", "b4": "2036-11-20", "sft": "2036-11-2 "}
+{"id": "card_1_29", "q": "What is the DPB in the image?", "gt": "1992-0 -29", "nc": "", "b2": "DL CC9012345", "b4": "1992-0_29", "sft": "1992-0 -29"}
+{"id": "card_2_13", "q": "What is the LN in the image?", "gt": "H  ris", "nc": "", "b2": "LN", "b4": "C", "sft": "H  iris"}
+{"id": "card_2_3", "q": "What is the DPB in the image?", "gt": " 9  - 3-03", "nc": "", "b2": "C3456789", "b4": "2027-03-20", "sft": "Michael"}
+{"id": "card_2_9", "q": "What is the DPB in the image?", "gt": "1992 09-09", "nc": "9 - ", "b2": "19012345", "b4": "2025-02-25", "sft": "Robert"}
+{"id": "card_3_19", "q": "What is the Tempat/Tgl Lahir in the image?", "gt": " adang/19 5- 7-1 ", "nc": "d 1", "b2": "alang/19 5-7-1", "b4": "P a l a n g/19 5- 7-1", "sft": " alang/19 5- 7-1 "}
+{"id": "card_4_1", "q": "What is the Passport No. in the image?", "gt": "A 2 45678", "nc": "A", "b2": "2145678", "b4": "2145678", "sft": "Passport No. 2 45678"}
+{"id": "ocrbench_Key Information Extraction_805", "q": "what is the value for 'CODE ASSIGNED'? .", "gt": "07 09", "nc": "", "b2": "00 09", "b4": "0109", "sft": " 609"}
+{"id": "ocrbench_Key Information Extraction_807", "q": "what is the value for 'TA #:'? .", "gt": "T07281A", "nc": "", "b2": "TG 7281A", "b4": "TG 7281A", "sft": "TG 7281A"}
+{"id": "ocrbench_Key Information Extraction_818", "q": "what is the value for '(E) DATE'? .", "gt": " /26/9 ", "nc": "", "b2": "12/31/94", "b4": "2/2/94", "sft": "Assoc Dean for Research"}
+{"id": "ocrbench_Key Information Extraction_819", "q": "what is the value for 'BRAND:'? .", "gt": " amel Menthol", "nc": "M", "b2": "amel  menthol", "b4": "amel menthol", "sft": "amel  enthol"}
+{"id": "ocrbench_Key Information Extraction_825", "q": "what is the value for 'TEST MARKET GEOGRAPHY'? .", "gt": "All of Region  .", "nc": "", "b2": "All of Region II", "b4": "All of Region ?", "sft": "All of Region f"}
+{"id": "ocrbench_Key Information Extraction_832", "q": "what is the value for 'ADDRESS'? .", "gt": "6 6 Fifth Avenue", "nc": "A", "b2": "6 FIFTH VENUE", "b4": "f 6 Fifth venue", "sft": "f 6 Fifth venue"}
+{"id": "ocrbench_Key Information Extraction_839", "q": "what is the value for Total carbohydrate of per 100g/ml? .", "gt": "4 .0g", "nc": "", "b2": "4.1g", "b4": "4.1g", "sft": "4.10g"}
+{"id": "ocrbench_Key Information Extraction_850", "q": "what is the value for Total carbohydrate of per 100g/ml? .", "gt": "7 .6g", "nc": "", "b2": "5.1g", "b4": "7.1g", "sft": "7.8g"}
+{"id": "ocrbench_Key Information Extraction_860", "q": "what is the value for Protein of per 100g/ml? .", "gt": "2.1g", "nc": "2", "b2": "30.1g", "b4": "1.7g", "sft": "30.1g"}
+{"id": "ocrbench_Key Information Extraction_879", "q": "what is the value for Total Fat of per 100g/ml? .", "gt": "<0. g", "nc": "", "b2": "0.1g", "b4": "0.1g", "sft": "57/5g 17.3g 19%"}
+{"id": "ocrbench_Key Information Extraction_884", "q": "what is the value for Protein of per 100g/ml? .", "gt": "1. g", "nc": "", "b2": "0.01g", "b4": "<0.01g", "sft": " 001g  0.01 -1"}
+{"id": "ocrbench_Key Information Extraction_887", "q": "what is the value for Total carbohydrate of per 100g/ml? .", "gt": "54. g", "nc": "5", "b2": "46.4g", "b4": "46.4g", "sft": "46.1g"}
+{"id": "ocrbench_Key Information Extraction_891", "q": "what is the value for Protein of per 100g/ml? .", "gt": "9.4g", "nc": "", "b2": "234kJ", "b4": "9.1g", "sft": "Protein  (173 Cal)  8%  (234  kg"}
+{"id": "ocrbench_Key Information Extraction_894", "q": "what is the value for Sodium of per 100g/ml? .", "gt": "45 mg", "nc": "", "b2": "108 mg", "b4": "700 mg", "sft": "108 mg"}

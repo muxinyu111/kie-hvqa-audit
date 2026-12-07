@@ -1,0 +1,10 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights:   1%|▏         | 9/625 [00:00<00:06, 89.19it/s]Loading weights:   9%|▉         | 58/625 [00:00<00:01, 312.26it/s]Loading weights:  17%|█▋        | 104/625 [00:00<00:01, 370.02it/s]Loading weights:  23%|██▎       | 141/625 [00:00<00:01, 351.00it/s]Loading weights:  31%|███       | 192/625 [00:00<00:01, 400.89it/s]Loading weights:  38%|███▊      | 235/625 [00:00<00:00, 400.58it/s]Loading weights:  44%|████▍     | 278/625 [00:00<00:00, 404.36it/s]Loading weights:  55%|█████▍    | 342/625 [00:00<00:00, 472.78it/s]Loading weights:  76%|███████▋  | 477/625 [00:00<00:00, 737.91it/s]Loading weights:  96%|█████████▌| 598/625 [00:01<00:00, 869.07it/s]Loading weights: 100%|██████████| 625/625 [00:01<00:00, 566.32it/s]
+
+===== 原版2B-真实 (20 样本) =====
+| 模型 | 格式 | L1抄写 | L2结构 | L3计算 |
+|---|---|---|---|---|
+| 原版2B-真实 | 12/20 | 22.8% | 13.8% | 18.8% |
+L1明细: {'platform': '12/20', 'name': '3/20', 'phone': '4/20', 'order_id': '3/20', 'bill_no': '2/20', 'pickup_no': '5/20', 'order_time': '6/20', 'fulfill_time': '5/20', 'remark': '1/20'}
+L2明细: {'items_cnt': '9/20', 'items_names': '2/20', 'extras': '0/20', 'fees': '0/20'}
+L3明细: {'original': '3/20', 'discount': '2/20', 'paid': '2/20', 'paid_check': '8/20'}

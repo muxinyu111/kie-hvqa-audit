@@ -1,0 +1,11 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights:   5%|▌         | 32/625 [00:00<00:01, 313.14it/s]Loading weights:  15%|█▍        | 91/625 [00:00<00:01, 464.85it/s]Loading weights:  23%|██▎       | 144/625 [00:00<00:01, 463.95it/s]Loading weights:  32%|███▏      | 203/625 [00:00<00:00, 503.61it/s]Loading weights:  41%|████▏     | 258/625 [00:00<00:00, 510.64it/s]Loading weights:  53%|█████▎    | 330/625 [00:00<00:00, 577.47it/s]Loading weights:  78%|███████▊  | 485/625 [00:00<00:00, 879.30it/s]Loading weights:  99%|█████████▉| 620/625 [00:00<00:00, 1023.31it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 746.96it/s] 
+[11] 解析失败: {"meta": {"ticket_type": "细吸管", "platform": "Cotti Coffee", "order_mode": "到店自提"}, "merchant": {"name": "库迪最夯", "phone":
+
+===== 底座-真实 (20 样本) =====
+| 模型 | 格式 | L1抄写 | L2结构 | L3计算 |
+|---|---|---|---|---|
+| 底座-真实 | 11/20 | 27.8% | 16.2% | 12.5% |
+L1明细: {'platform': '12/20', 'name': '2/20', 'phone': '1/20', 'order_id': '1/20', 'bill_no': '3/20', 'pickup_no': '7/20', 'order_time': '7/20', 'fulfill_time': '9/20', 'remark': '8/20'}
+L2明细: {'items_cnt': '5/20', 'items_names': '1/20', 'extras': '4/20', 'fees': '3/20'}
+L3明细: {'original': '4/20', 'discount': '2/20', 'paid': '3/20', 'paid_check': '1/20'}

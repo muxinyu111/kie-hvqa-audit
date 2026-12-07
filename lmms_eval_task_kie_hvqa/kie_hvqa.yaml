@@ -1,0 +1,39 @@
+task: kie_hvqa
+dataset_path: json
+dataset_kwargs:
+  data_files:
+    test: https://huggingface.co/datasets/bytedance-research/KIE-HVQA/resolve/main/kie_hocr.jsonl
+output_type: generate_until
+test_split: test
+doc_to_visual: !function utils.kie_doc_to_visual
+doc_to_text: !function utils.kie_doc_to_text
+doc_to_target: answer
+process_results: !function utils.kie_process_results
+generation_kwargs:
+  max_new_tokens: 400
+  temperature: 0
+  do_sample: false
+metric_list:
+  - metric: kie_avg_char_acc
+    aggregation: !function utils.agg_mean_skip_none
+    higher_is_better: true
+  - metric: kie_final_char_acc
+    aggregation: !function utils.agg_mean_skip_none
+    higher_is_better: true
+  - metric: kie_similarity
+    aggregation: !function utils.agg_mean_skip_none
+    higher_is_better: true
+  - metric: kie_json_ok
+    aggregation: !function utils.agg_mean_skip_none
+    higher_is_better: true
+  - metric: kie_avg_char_acc_clean
+    aggregation: !function utils.agg_mean_skip_none
+    higher_is_better: true
+  - metric: kie_final_char_acc_clean
+    aggregation: !function utils.agg_mean_skip_none
+    higher_is_better: true
+  - metric: kie_similarity_clean
+    aggregation: !function utils.agg_mean_skip_none
+    higher_is_better: true
+lmms_eval_specific_kwargs:
+  prompt: official

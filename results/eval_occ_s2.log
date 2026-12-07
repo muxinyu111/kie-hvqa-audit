@@ -1,0 +1,10 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights:   1%|          | 5/625 [00:00<00:12, 49.40it/s]Loading weights:   8%|▊         | 49/625 [00:00<00:02, 269.04it/s]Loading weights:  16%|█▌        | 100/625 [00:00<00:01, 375.44it/s]Loading weights:  23%|██▎       | 141/625 [00:00<00:01, 387.92it/s]Loading weights:  30%|██▉       | 187/625 [00:00<00:01, 410.78it/s]Loading weights:  37%|███▋      | 229/625 [00:00<00:00, 411.76it/s]Loading weights:  44%|████▍     | 274/625 [00:00<00:00, 416.49it/s]Loading weights:  56%|█████▋    | 353/625 [00:00<00:00, 532.74it/s]Loading weights:  81%|████████  | 505/625 [00:00<00:00, 829.47it/s]Loading weights:  99%|█████████▊| 617/625 [00:01<00:00, 887.02it/s]Loading weights: 100%|██████████| 625/625 [00:01<00:00, 605.05it/s]
+
+===== step2过拟合-遮挡 (20 样本) =====
+| 模型 | 格式 | L1抄写 | L2结构 | L3计算 |
+|---|---|---|---|---|
+| step2过拟合-遮挡 | 20/20 | 82.2% | 98.8% | 100.0% |
+L1明细: {'platform': '20/20', 'name': '11/20', 'phone': '9/20', 'order_id': '18/20', 'bill_no': '19/20', 'pickup_no': '16/20', 'order_time': '20/20', 'fulfill_time': '20/20', 'remark': '15/20'}
+L2明细: {'items_cnt': '20/20', 'items_names': '19/20', 'extras': '20/20', 'fees': '20/20'}
+L3明细: {'original': '20/20', 'discount': '20/20', 'paid': '20/20', 'paid_check': '20/20'}

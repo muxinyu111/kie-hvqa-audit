@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+venv/
+output/
+nohup.out
+*.log.tmp
+.DS_Store
+
+# 训练出来的模型权重（约 70 MB），不要直接进 git
+artifacts/
+
+# 合成退化词图的图片可以用 scripts/gen_degraded_kv.py 按种子重新生成，不进 git
+data/degen_*/images/
+多模态OPD项目-主线路线图.md
+docs/对齐训练-预注册.md

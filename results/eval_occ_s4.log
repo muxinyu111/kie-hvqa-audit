@@ -1,0 +1,10 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights:   3%|▎         | 16/625 [00:00<00:03, 159.60it/s]Loading weights:  10%|▉         | 60/625 [00:00<00:01, 321.72it/s]Loading weights:  18%|█▊        | 112/625 [00:00<00:01, 394.19it/s]Loading weights:  27%|██▋       | 169/625 [00:00<00:00, 460.97it/s]Loading weights:  35%|███▍      | 216/625 [00:00<00:00, 453.61it/s]Loading weights:  43%|████▎     | 268/625 [00:00<00:00, 467.72it/s]Loading weights:  54%|█████▍    | 339/625 [00:00<00:00, 544.13it/s]Loading weights:  78%|███████▊  | 486/625 [00:00<00:00, 829.61it/s]Loading weights:  98%|█████████▊| 612/625 [00:00<00:00, 958.72it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 661.24it/s]
+
+===== step4底座-遮挡 (20 样本) =====
+| 模型 | 格式 | L1抄写 | L2结构 | L3计算 |
+|---|---|---|---|---|
+| step4底座-遮挡 | 20/20 | 80.0% | 100.0% | 100.0% |
+L1明细: {'platform': '20/20', 'name': '12/20', 'phone': '8/20', 'order_id': '16/20', 'bill_no': '19/20', 'pickup_no': '14/20', 'order_time': '20/20', 'fulfill_time': '20/20', 'remark': '15/20'}
+L2明细: {'items_cnt': '20/20', 'items_names': '20/20', 'extras': '20/20', 'fees': '20/20'}
+L3明细: {'original': '20/20', 'discount': '20/20', 'paid': '20/20', 'paid_check': '20/20'}

@@ -1,0 +1,667 @@
+run sh: `/home/ubuntu/venv/bin/python3 /home/ubuntu/venv/lib/python3.10/site-packages/swift/cli/sft.py --model /home/ubuntu/models/qwen3vl-2b --model_type qwen3_vl --tuner_type lora --lora_rank 8 --torch_dtype bfloat16 --dataset /home/ubuntu/data/synthetic/train.jsonl --num_train_epochs 1 --max_steps 5 --per_device_train_batch_size 1 --gradient_accumulation_steps 16 --learning_rate 1e-4 --gradient_checkpointing true --max_length 2048 --logging_steps 1 --save_total_limit 1 --output_dir /home/ubuntu/output/step2_dry`
+[INFO:swift] Successfully registered `/home/ubuntu/venv/lib/python3.10/site-packages/swift/dataset/data/dataset_info.json`.
+[INFO:swift] rank: -1, local_rank: -1, world_size: 1, local_world_size: 1
+[WARNING:swift] Loading model from '/home/ubuntu/models/qwen3vl-2b' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[INFO:swift] Setting args.lazy_tokenize: True
+[INFO:swift] Setting args.dataloader_num_workers: 1
+[INFO:swift] output_dir: /home/ubuntu/output/step2_dry/v0-20261204-120817
+[INFO:swift] args: SftArguments(
+acc_strategy=token,
+accelerator_config={'dispatch_batches': False},
+adalora_beta1=0.85,
+adalora_beta2=0.85,
+adalora_deltaT=1,
+adalora_init_r=12,
+adalora_orth_reg_weight=0.5,
+adalora_target_r=8,
+adalora_tfinal=0,
+adalora_tinit=0,
+adam_beta1=0.9,
+adam_beta2=0.95,
+adam_epsilon=1e-08,
+adapter_act=gelu,
+adapter_length=128,
+adapters=[],
+add_non_thinking_prefix=True,
+add_version=True,
+agent_template=None,
+aligner_lr=None,
+attn_impl=None,
+auto_find_batch_size=False,
+average_tokens_across_devices=True,
+batch_eval_metrics=False,
+bf16=True,
+bf16_full_eval=False,
+bnb_4bit_compute_dtype=torch.bfloat16,
+bnb_4bit_quant_storage=None,
+bnb_4bit_quant_type=nf4,
+bnb_4bit_use_double_quant=True,
+boft_block_num=0,
+boft_block_size=4,
+boft_dropout=0.0,
+boft_n_butterfly_factor=1,
+cached_dataset=[],
+cached_val_dataset=[],
+callbacks=[],
+check_model=True,
+columns={},
+create_checkpoint_symlink=False,
+custom_dataset_info=[],
+custom_register_path=[],
+data_seed=42,
+dataloader_drop_last=False,
+dataloader_in_order=True,
+dataloader_multiprocessing_context=None,
+dataloader_num_workers=None,
+dataloader_persistent_workers=True,
+dataloader_pin_memory=True,
+dataloader_prefetch_factor=None,
+dataset=['/home/ubuntu/data/synthetic/train.jsonl'],
+dataset_num_proc=1,
+dataset_shuffle=True,
+ddp_backend=None,
+ddp_broadcast_buffers=None,
+ddp_bucket_cap_mb=None,
+ddp_find_unused_parameters=None,
+ddp_static_graph=None,
+ddp_timeout=18000000,
+debug=None,
+decision_drop_instructions=0.0,
+decision_shuffle_fields=False,
+decision_state_as_text=0.0,
+decision_subsample_options=0,
+deepspeed=None,
+deepspeed_autotp_size=None,
+device_groups=None,
+device_map=None,
+disable_auto_column_mapping=False,
+disable_ignore_empty_think=False,
+disable_tqdm=None,
+do_eval=False,
+do_predict=False,
+do_train=False,
+download_mode=reuse_dataset_if_exists,
+ds3_gather_for_generation=True,
+early_stop_interval=None,
+enable_channel_loss=False,
+enable_dft_loss=False,
+enable_jit_checkpoint=False,
+enable_npu_model_patch=True,
+enable_thinking=None,
+entropack_linear_type=None,
+entropack_target_bpp=None,
+eval_accumulation_steps=None,
+eval_dataset=[],
+eval_dataset_args=None,
+eval_delay=0,
+eval_do_concat_batches=True,
+eval_generation_config=None,
+eval_limit=None,
+eval_metric=None,
+eval_on_start=False,
+eval_steps=500,
+eval_strategy=no,
+eval_use_evalscope=False,
+eval_use_gather_object=False,
+experts_impl=None,
+external_plugins=[],
+extra_eval_args=None,
+fourier_n_frequency=2000,
+fourier_scaling=300.0,
+fp16=False,
+fp16_full_eval=False,
+freeze_aligner=True,
+freeze_llm=False,
+freeze_parameters=[],
+freeze_parameters_ratio=0.0,
+freeze_parameters_regex=None,
+freeze_vit=True,
+fsdp=[],
+fsdp_config=None,
+full_determinism=False,
+galore_cos_threshold=0.4,
+galore_gamma_proj=2,
+galore_optim_per_parameter=False,
+galore_proj_bits=4,
+galore_proj_group_size=256,
+galore_proj_quant=False,
+galore_proj_type=std,
+galore_quantization=False,
+galore_queue_size=5,
+galore_rank=128,
+galore_scale=1.0,
+galore_target_modules=None,
+galore_update_proj_gap=50,
+galore_with_embedding=False,
+generation_config=None,
+generation_max_length=None,
+generation_num_beams=None,
+gradient_accumulation_steps=16,
+gradient_checkpointing=True,
+gradient_checkpointing_kwargs=None,
+greater_is_better=False,
+group_by_length=False,
+hqq_axis=None,
+hub_always_push=False,
+hub_model_id=None,
+hub_private_repo=None,
+hub_revision=None,
+hub_strategy=every_save,
+hub_token=<HUB_TOKEN>,
+ignore_args_error=False,
+ignore_data_skip=False,
+include_for_metrics=[],
+include_num_input_tokens_seen=False,
+init_strategy=None,
+init_weights=True,
+interleave_prob=None,
+is_binary_loss_scale=None,
+label_names=None,
+label_smoothing_factor=0.0,
+lazy_tokenize=True,
+learning_rate=0.0001,
+length_column_name=length,
+liger_kernel_config=None,
+lisa_activated_layers=0,
+lisa_step_interval=20,
+llamapro_num_groups=None,
+llamapro_num_new_blocks=4,
+load_args=False,
+load_best_model_at_end=False,
+load_data_args=False,
+load_from_cache_file=False,
+local_rank=-1,
+local_repo_path=None,
+log_level=passive,
+log_level_replica=warning,
+log_on_each_node=True,
+logging_dir=/home/ubuntu/output/step2_dry/v0-20261204-120817/runs,
+logging_first_step=True,
+logging_nan_inf_filter=True,
+logging_steps=1,
+logging_strategy=steps,
+logprobs=False,
+lora_alpha=32.0,
+lora_bias=none,
+lora_dropout=0.05,
+lora_dtype=None,
+lora_ga_batch_size=2,
+lora_ga_direction=ArB2r,
+lora_ga_iters=2,
+lora_ga_max_length=1024,
+lora_ga_scale=stable,
+lora_ga_stable_gamma=16,
+lora_rank=8,
+lorap_lr_ratio=None,
+loss_scale=default,
+loss_type=None,
+lr_scheduler_kwargs=None,
+lr_scheduler_type=cosine,
+max_epochs=None,
+max_grad_norm=1.0,
+max_length=2048,
+max_memory={},
+max_model_len=None,
+max_new_tokens=64,
+max_pixels=None,
+max_shard_size=5GB,
+max_steps=5,
+metric_for_best_model=loss,
+model=/home/ubuntu/models/qwen3vl-2b,
+model_author=None,
+model_kwargs={},
+model_name=None,
+model_revision=None,
+model_type=qwen3_vl,
+modules_to_save=[],
+mrl_dims=None,
+neftune_noise_alpha=None,
+new_special_tokens=[],
+norm_bbox=None,
+num_beams=1,
+num_labels=None,
+num_train_epochs=1.0,
+optim=adamw_torch,
+optim_args=None,
+optim_target_modules=None,
+optimizer=None,
+output_dir=/home/ubuntu/output/step2_dry/v0-20261204-120817,
+packing=False,
+packing_length=None,
+packing_num_proc=1,
+packing_strategy=binpack,
+padding_free=False,
+padding_side=right,
+parallelism_config=None,
+per_device_eval_batch_size=1,
+per_device_train_batch_size=1,
+predict_with_generate=False,
+prediction_loss_only=False,
+preserve_thinking=None,
+problem_type=None,
+project=huggingface,
+push_to_hub=False,
+quant_bits=None,
+quant_method=None,
+ray_exp_name=None,
+reft_args=None,
+reft_intervention_type=LoreftIntervention,
+reft_layer_key=None,
+reft_layers=None,
+reft_rank=4,
+remove_unused_columns=True,
+repetition_penalty=None,
+report_to=['tensorboard'],
+response_prefix=None,
+restore_callback_states_from_checkpoint=False,
+resume_from_checkpoint=None,
+resume_only_model=False,
+rope_scaling=None,
+router_aux_loss_coef=0.0,
+run_name=/home/ubuntu/output/step2_dry/v0-20261204-120817,
+safe_serialization=True,
+save_on_each_node=False,
+save_only_model=False,
+save_steps=500,
+save_strategy=steps,
+save_total_limit=1,
+seed=42,
+sequence_parallel_size=1,
+shuffle_buffer_size=1000,
+skip_memory_metrics=True,
+sortish_sampler=False,
+split_dataset_ratio=0.0,
+stop_words=[],
+stopping_strategy=first_exhausted,
+stream=False,
+streaming=False,
+strict=False,
+structured_outputs_regex=None,
+swanlab_email_language=zh,
+swanlab_exp_name=None,
+swanlab_mode=cloud,
+swanlab_notification_method=None,
+swanlab_project=ms-swift,
+swanlab_receiver_email=None,
+swanlab_secret=None,
+swanlab_sender_email=None,
+swanlab_smtp_port=None,
+swanlab_smtp_server=None,
+swanlab_token=<SWANLAB_TOKEN>,
+swanlab_webhook_url=None,
+swanlab_workspace=None,
+system=None,
+target_modules=['all-linear'],
+target_parameters=None,
+target_regex=None,
+task_type=causal_lm,
+temperature=0.0,
+template=qwen3_vl,
+template_backend=swift,
+tf32=None,
+top_k=None,
+top_logprobs=None,
+top_p=None,
+torch_compile=False,
+torch_compile_backend=None,
+torch_compile_mode=None,
+torch_dtype=torch.bfloat16,
+torch_empty_cache_steps=None,
+trackio_bucket_id=None,
+trackio_space_id=None,
+trackio_static_space_id=None,
+train_dataloader_shuffle=True,
+train_sampling_strategy=random,
+trainable_parameters=[],
+trainable_parameters_regex=None,
+truncation_strategy=delete,
+trust_remote_plugins=False,
+tuner_backend=peft,
+tuner_type=lora,
+use_cache=False,
+use_chat_template=True,
+use_cpu=False,
+use_dora=False,
+use_flash_ckpt=False,
+use_galore=False,
+use_hf=False,
+use_liger_kernel=False,
+use_logits_to_keep=None,
+use_ray=False,
+use_rslora=False,
+use_swift_lora=False,
+val_dataset=[],
+val_dataset_shuffle=False,
+vera_d_initial=0.1,
+vera_dropout=0.0,
+vera_projection_prng_key=0,
+vera_rank=256,
+vit_gradient_checkpointing=True,
+vit_lr=None,
+warmup_ratio=0.0,
+warmup_steps=0,
+weight_decay=0.1,
+zero_hpz_partition_size=None,
+)
+[INFO:swift] Global seed set to 42
+[WARNING:swift] Loading model from '/home/ubuntu/models/qwen3vl-2b' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+[WARNING:swift] Loading config from '/home/ubuntu/models/qwen3vl-2b' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[transformers] The argument `trust_remote_code` is to be used with Auto classes. It has no effect here and is ignored.
+[WARNING:swift] Loading tokenizer/processor from '/home/ubuntu/models/qwen3vl-2b' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] Setting max_ratio: 200. You can adjust this hyperparameter through the environment variable: `MAX_RATIO`.
+[INFO:swift] Setting frame_factor: 2. You can adjust this hyperparameter through the environment variable: `FRAME_FACTOR`.
+[INFO:swift] Setting fps: 2.0. You can adjust this hyperparameter through the environment variable: `FPS`.
+[INFO:swift] Setting fps_min_frames: 4. You can adjust this hyperparameter through the environment variable: `FPS_MIN_FRAMES`.
+[INFO:swift] Setting fps_max_frames: 768. You can adjust this hyperparameter through the environment variable: `FPS_MAX_FRAMES`.
+[INFO:swift] Setting image_max_token_num: 16384. You can adjust this hyperparameter through the environment variable: `IMAGE_MAX_TOKEN_NUM`.
+[INFO:swift] Setting image_min_token_num: 4. You can adjust this hyperparameter through the environment variable: `IMAGE_MIN_TOKEN_NUM`.
+[INFO:swift] Setting spatial_merge_size: 2. You can adjust this hyperparameter through the environment variable: `SPATIAL_MERGE_SIZE`.
+[INFO:swift] Setting video_max_token_num: 768. You can adjust this hyperparameter through the environment variable: `VIDEO_MAX_TOKEN_NUM`.
+[INFO:swift] Setting video_min_token_num: 128. You can adjust this hyperparameter through the environment variable: `VIDEO_MIN_TOKEN_NUM`.
+[INFO:swift] model_kwargs: {'device_map': 'cuda:0', 'dtype': torch.bfloat16}
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights:   2%|▏         | 15/625 [00:00<00:04, 143.15it/s]Loading weights:   9%|▊         | 54/625 [00:00<00:02, 284.33it/s]Loading weights:  15%|█▍        | 93/625 [00:00<00:01, 326.27it/s]Loading weights:  22%|██▏       | 135/625 [00:00<00:01, 358.51it/s]Loading weights:  28%|██▊       | 174/625 [00:00<00:01, 367.89it/s]Loading weights:  34%|███▍      | 211/625 [00:00<00:01, 364.22it/s]Loading weights:  41%|████      | 256/625 [00:00<00:00, 389.78it/s]Loading weights:  47%|████▋     | 296/625 [00:00<00:00, 392.96it/s]Loading weights:  66%|██████▌   | 414/625 [00:00<00:00, 625.20it/s]Loading weights:  88%|████████▊ | 551/625 [00:01<00:00, 842.95it/s]Loading weights: 100%|██████████| 625/625 [00:01<00:00, 555.53it/s]
+[INFO:swift] model_info: ModelInfo(model_type='qwen3_vl', model_dir='/home/ubuntu/models/qwen3vl-2b', torch_dtype=torch.bfloat16, max_model_len=262144, quant_method=None, quant_bits=None, rope_scaling=None, is_moe_model=False, is_multimodal=True, config=Qwen3VLConfig {
+  "architectures": [
+    "Qwen3VLForConditionalGeneration"
+  ],
+  "dtype": "bfloat16",
+  "hidden_size": 2048,
+  "image_token_id": 151655,
+  "model_type": "qwen3_vl",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 151643,
+    "dtype": "bfloat16",
+    "eos_token_id": 151645,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 2048,
+    "initializer_range": 0.02,
+    "intermediate_size": 6144,
+    "max_position_embeddings": 262144,
+    "model_type": "qwen3_vl_text",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 28,
+    "num_key_value_heads": 8,
+    "pad_token_id": null,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        24,
+        20,
+        20
+      ],
+      "rope_theta": 5000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": true,
+    "use_cache": true,
+    "vocab_size": 151936
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.20.2",
+  "video_token_id": 151656,
+  "vision_config": {
+    "deepstack_visual_indexes": [
+      5,
+      11,
+      17
+    ],
+    "depth": 24,
+    "dtype": "bfloat16",
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1024,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "qwen3_vl_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 2048,
+    "patch_size": 16,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 151653,
+  "vision_start_token_id": 151652
+}
+, task_type='causal_lm', num_labels=None)
+[INFO:swift] model.generation_config: GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": false,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "length_penalty": 1.0,
+  "max_new_tokens": 64,
+  "num_beams": 1,
+  "pad_token_id": 151643,
+  "repetition_penalty": 1.0,
+  "temperature": 1.0,
+  "top_k": 50,
+  "top_p": 1.0
+}
+
+[INFO:swift] default_system: None
+[INFO:swift] max_length: 2048
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+[INFO:swift] norm_bbox: norm1000
+[INFO:swift] Setting ROOT_IMAGE_DIR: None. You can adjust this hyperparameter through the environment variable: `ROOT_IMAGE_DIR`.
+[INFO:swift] Setting QWENVL_BBOX_FORMAT: legacy. You can adjust this hyperparameter through the environment variable: `QWENVL_BBOX_FORMAT`.
+[INFO:swift] Start time of running main: 2026-12-04 12:08:19.668909
+[INFO:swift] swift.__version__: 4.6.1
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 100 examples [00:00, 23635.21 examples/s]
+Map (num_proc=1):   0%|          | 0/100 [00:00<?, ? examples/s]Map (num_proc=1): 100%|██████████| 100/100 [00:00<00:00, 269.28 examples/s]Map (num_proc=1): 100%|██████████| 100/100 [00:00<00:00, 213.00 examples/s]
+[INFO:swift] train_dataset: Dataset({
+    features: ['messages', 'images', 'dataset'],
+    num_rows: 100
+})
+[INFO:swift] val_dataset: None
+[INFO:swift] Setting swift_media_allowed_dirs: None. You can adjust this hyperparameter through the environment variable: `SWIFT_MEDIA_ALLOWED_DIRS`.
+[INFO:swift] [INPUT_IDS] [151644, 872, 198, 151652, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151655, 151653, 106637, 108893, 110228, 3837, 66017, 5370, 3837, 44931, 5122, 5490, 81439, 1819, 11, 15734, 11, 1358, 7302, 701, 29238, 3153, 11, 4844, 701, 1973, 19385, 842, 8402, 483, 6536, 7237, 865, 454, 6536, 11, 1358, 3009, 11, 1262, 7559, 3009, 11, 37448, 701, 3589, 3153, 11, 9535, 11, 71774, 11, 29303, 11, 3843, 9040, 11, 6045, 11, 90213, 11, 72575, 3153, 11, 29303, 11, 6045, 5731, 12436, 3153, 11, 6045, 701, 8160, 39809, 10784, 11, 27359, 10784, 7237, 3779, 10784, 7237, 3779, 7200, 701, 4271, 7, 509, 8957, 8274, 11, 509, 10181, 12132, 8, 1773, 80094, 11622, 82587, 3837, 110808, 44931, 66017, 2921, 3837, 91680, 66017, 5370, 1773, 151645, 198, 151644, 77091, 198, 4913, 5490, 788, 5212, 26534, 1819, 788, 330, 113864, 23990, 497, 330, 15734, 788, 330, 100019, 99271, 44793, 107109, 497, 330, 1358, 7302, 788, 330, 107918, 105596, 14345, 330, 39011, 788, 5212, 606, 788, 330, 71304, 99434, 71356, 103921, 497, 330, 4844, 788, 330, 16, 24, 430, 20, 17, 19, 22, 14345, 330, 1358, 788, 5212, 1358, 842, 788, 330, 15, 17, 19, 17, 21, 18, 20, 18, 24, 20, 18, 19, 18, 17, 22, 18, 22, 24, 21, 497, 330, 29642, 6536, 788, 330, 22, 17, 20, 22, 20, 24, 23, 17, 18, 18, 22, 16, 15, 15, 17, 24, 497, 330, 84684, 6536, 788, 845, 11, 330, 1358, 3009, 788, 330, 17, 15, 17, 20, 12, 15, 20, 12, 16, 23, 220, 15, 24, 25, 18, 18, 25, 16, 17, 497, 330, 1262, 7559, 3009, 788, 845, 11, 330, 37448, 788, 845, 2137, 330, 3615, 788, 61753, 606, 788, 330, 101058, 101324, 100818, 99760, 497, 330, 9535, 788, 845, 11, 330, 71774, 788, 4383, 82647, 100038, 497, 330, 75108, 17177, 100443, 7914, 330, 29303, 788, 220, 16, 11, 330, 3843, 9040, 788, 220, 18, 19, 13, 15, 11, 330, 6045, 788, 220, 18, 19, 13, 15, 11, 330, 90213, 788, 895, 11, 330, 72575, 788, 3056, 2137, 5212, 606, 788, 330, 109080, 99528, 100019, 497, 330, 9535, 788, 845, 11, 330, 71774, 788, 4383, 103070, 100443, 7914, 330, 29303, 788, 220, 17, 11, 330, 3843, 9040, 788, 220, 17, 16, 13, 19, 11, 330, 6045, 788, 220, 19, 17, 13, 23, 11, 330, 90213, 788, 895, 11, 330, 72575, 788, 61753, 606, 788, 330, 115075, 100213, 497, 330, 29303, 788, 220, 16, 11, 330, 6045, 788, 220, 18, 13, 15, 25439, 2137, 5212, 606, 788, 330, 101058, 101324, 100818, 99760, 497, 330, 9535, 788, 845, 11, 330, 71774, 788, 4383, 75108, 17177, 100443, 497, 330, 85336, 100038, 7914, 330, 29303, 788, 220, 17, 11, 330, 3843, 9040, 788, 220, 16, 15, 13, 17, 11, 330, 6045, 788, 220, 17, 15, 13, 19, 11, 330, 90213, 788, 895, 11, 330, 72575, 788, 61753, 606, 788, 330, 115075, 100213, 497, 330, 29303, 788, 220, 16, 11, 330, 6045, 788, 220, 18, 13, 15, 92, 13989, 1125, 330, 1859, 288, 788, 61753, 606, 788, 330, 99512, 102307, 80268, 497, 330, 6045, 788, 220, 16, 13, 20, 2137, 5212, 606, 788, 330, 105596, 80268, 497, 330, 6045, 788, 220, 21, 13, 15, 72441, 330, 13755, 788, 5212, 9889, 10784, 788, 220, 16, 16, 15, 13, 22, 11, 330, 27359, 10784, 788, 220, 15, 13, 15, 11, 330, 34678, 10784, 788, 220, 16, 16, 15, 13, 22, 11, 330, 34678, 7200, 788, 830, 2137, 330, 10473, 788, 5212, 509, 8957, 8274, 788, 220, 15, 11, 330, 509, 10181, 12132, 788, 3056, 3417, 151645, 198]
+[INFO:swift] [INPUT] <|im_start|>user
+<|vision_start|>[151655 * 600]<|vision_end|>解析这张票据，输出JSON，字段：meta(ticket_type,platform,order_mode), merchant(name,phone), order(order_id,bill_no,pickup_no,order_time,fulfill_time,remark), items(name,spec,prep,qty,unit_price,amount,ambiguous,extras(name,qty,amount)), fees(name,amount), payment(original_total,discount_total,paid_total,paid_check), quality(occlusion_level,occluded_fields)。金额用数字，缺失字段输出null，只输出JSON。<|im_end|>
+<|im_start|>assistant
+{"meta": {"ticket_type": "饮品单", "platform": "茶百道小程序", "order_mode": "外卖配送"}, "merchant": {"name": "超艺网络有限公司", "phone": "19****5247"}, "order": {"order_id": "0242635395343273796", "bill_no": "7257598233710029", "pickup_no": null, "order_time": "2025-05-18 09:33:12", "fulfill_time": null, "remark": null}, "items": [{"name": "杨枝甘露", "spec": null, "prep": ["少冰", "五分糖"], "qty": 1, "unit_price": 34.0, "amount": 34.0, "ambiguous": false, "extras": []}, {"name": "四季春茶", "spec": null, "prep": ["三分糖"], "qty": 2, "unit_price": 21.4, "amount": 42.8, "ambiguous": false, "extras": [{"name": "芋圆", "qty": 1, "amount": 3.0}]}, {"name": "杨枝甘露", "spec": null, "prep": ["五分糖", "去冰"], "qty": 2, "unit_price": 10.2, "amount": 20.4, "ambiguous": false, "extras": [{"name": "芋圆", "qty": 1, "amount": 3.0}]}], "fees": [{"name": "餐盒费", "amount": 1.5}, {"name": "配送费", "amount": 6.0}], "payment": {"original_total": 110.7, "discount_total": 0.0, "paid_total": 110.7, "paid_check": true}, "quality": {"occlusion_level": 0, "occluded_fields": []}}<|im_end|>
+
+[INFO:swift] [LABELS_IDS] [-100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, 4913, 5490, 788, 5212, 26534, 1819, 788, 330, 113864, 23990, 497, 330, 15734, 788, 330, 100019, 99271, 44793, 107109, 497, 330, 1358, 7302, 788, 330, 107918, 105596, 14345, 330, 39011, 788, 5212, 606, 788, 330, 71304, 99434, 71356, 103921, 497, 330, 4844, 788, 330, 16, 24, 430, 20, 17, 19, 22, 14345, 330, 1358, 788, 5212, 1358, 842, 788, 330, 15, 17, 19, 17, 21, 18, 20, 18, 24, 20, 18, 19, 18, 17, 22, 18, 22, 24, 21, 497, 330, 29642, 6536, 788, 330, 22, 17, 20, 22, 20, 24, 23, 17, 18, 18, 22, 16, 15, 15, 17, 24, 497, 330, 84684, 6536, 788, 845, 11, 330, 1358, 3009, 788, 330, 17, 15, 17, 20, 12, 15, 20, 12, 16, 23, 220, 15, 24, 25, 18, 18, 25, 16, 17, 497, 330, 1262, 7559, 3009, 788, 845, 11, 330, 37448, 788, 845, 2137, 330, 3615, 788, 61753, 606, 788, 330, 101058, 101324, 100818, 99760, 497, 330, 9535, 788, 845, 11, 330, 71774, 788, 4383, 82647, 100038, 497, 330, 75108, 17177, 100443, 7914, 330, 29303, 788, 220, 16, 11, 330, 3843, 9040, 788, 220, 18, 19, 13, 15, 11, 330, 6045, 788, 220, 18, 19, 13, 15, 11, 330, 90213, 788, 895, 11, 330, 72575, 788, 3056, 2137, 5212, 606, 788, 330, 109080, 99528, 100019, 497, 330, 9535, 788, 845, 11, 330, 71774, 788, 4383, 103070, 100443, 7914, 330, 29303, 788, 220, 17, 11, 330, 3843, 9040, 788, 220, 17, 16, 13, 19, 11, 330, 6045, 788, 220, 19, 17, 13, 23, 11, 330, 90213, 788, 895, 11, 330, 72575, 788, 61753, 606, 788, 330, 115075, 100213, 497, 330, 29303, 788, 220, 16, 11, 330, 6045, 788, 220, 18, 13, 15, 25439, 2137, 5212, 606, 788, 330, 101058, 101324, 100818, 99760, 497, 330, 9535, 788, 845, 11, 330, 71774, 788, 4383, 75108, 17177, 100443, 497, 330, 85336, 100038, 7914, 330, 29303, 788, 220, 17, 11, 330, 3843, 9040, 788, 220, 16, 15, 13, 17, 11, 330, 6045, 788, 220, 17, 15, 13, 19, 11, 330, 90213, 788, 895, 11, 330, 72575, 788, 61753, 606, 788, 330, 115075, 100213, 497, 330, 29303, 788, 220, 16, 11, 330, 6045, 788, 220, 18, 13, 15, 92, 13989, 1125, 330, 1859, 288, 788, 61753, 606, 788, 330, 99512, 102307, 80268, 497, 330, 6045, 788, 220, 16, 13, 20, 2137, 5212, 606, 788, 330, 105596, 80268, 497, 330, 6045, 788, 220, 21, 13, 15, 72441, 330, 13755, 788, 5212, 9889, 10784, 788, 220, 16, 16, 15, 13, 22, 11, 330, 27359, 10784, 788, 220, 15, 13, 15, 11, 330, 34678, 10784, 788, 220, 16, 16, 15, 13, 22, 11, 330, 34678, 7200, 788, 830, 2137, 330, 10473, 788, 5212, 509, 8957, 8274, 788, 220, 15, 11, 330, 509, 10181, 12132, 788, 3056, 3417, 151645, 198]
+[INFO:swift] [LABELS] [-100 * 718]{"meta": {"ticket_type": "饮品单", "platform": "茶百道小程序", "order_mode": "外卖配送"}, "merchant": {"name": "超艺网络有限公司", "phone": "19****5247"}, "order": {"order_id": "0242635395343273796", "bill_no": "7257598233710029", "pickup_no": null, "order_time": "2025-05-18 09:33:12", "fulfill_time": null, "remark": null}, "items": [{"name": "杨枝甘露", "spec": null, "prep": ["少冰", "五分糖"], "qty": 1, "unit_price": 34.0, "amount": 34.0, "ambiguous": false, "extras": []}, {"name": "四季春茶", "spec": null, "prep": ["三分糖"], "qty": 2, "unit_price": 21.4, "amount": 42.8, "ambiguous": false, "extras": [{"name": "芋圆", "qty": 1, "amount": 3.0}]}, {"name": "杨枝甘露", "spec": null, "prep": ["五分糖", "去冰"], "qty": 2, "unit_price": 10.2, "amount": 20.4, "ambiguous": false, "extras": [{"name": "芋圆", "qty": 1, "amount": 3.0}]}], "fees": [{"name": "餐盒费", "amount": 1.5}, {"name": "配送费", "amount": 6.0}], "payment": {"original_total": 110.7, "discount_total": 0.0, "paid_total": 110.7, "paid_check": true}, "quality": {"occlusion_level": 0, "occluded_fields": []}}<|im_end|>
+
+[INFO:swift] The SftArguments will be saved in: /home/ubuntu/output/step2_dry/v0-20261204-120817/args.json
+[INFO:swift] lora_config: LoraConfig(task_type='CAUSAL_LM', peft_type=<PeftType.LORA: 'LORA'>, auto_mapping=None, peft_version='0.20.0', base_model_name_or_path='/home/ubuntu/models/qwen3vl-2b', revision=None, inference_mode=False, r=8, target_modules='^(model\\.language_model(?=\\.).*\\.(o_proj|v_proj|down_proj|up_proj|k_proj|q_proj|gate_proj))$', exclude_modules=None, lora_alpha=32.0, lora_dropout=0.05, fan_in_fan_out=False, bias='none', use_rslora=False, modules_to_save=[], init_lora_weights=True, layers_to_transform=None, layers_pattern=None, rank_pattern={}, alpha_pattern={}, megatron_config=None, megatron_core='megatron.core', trainable_token_indices=None, loftq_config={}, eva_config=None, corda_config=None, lora_ga_config=None, use_dora=False, velora_config=None, alora_invocation_tokens=None, use_qalora=False, qalora_group_size=16, monteclora_config=None, layer_replication=None, runtime_config=LoraRuntimeConfig(ephemeral_gpu_offload=False), lora_bias=False, target_parameters=None, use_bdlora=None, arrow_config=None, ensure_weight_tying=False, lora_dtype=None, lorap_lr_ratio=None, lorap_emb_lr=1e-06)
+[INFO:swift] model: PeftModelForCausalLM(
+  (base_model): LoraModel(
+    (model): Qwen3VLForConditionalGeneration(
+      (model): Qwen3VLModel(
+        (visual): Qwen3VLVisionModel(
+          (patch_embed): Qwen3VLVisionPatchEmbed(
+            (proj): Conv3d(3, 1024, kernel_size=(2, 16, 16), stride=(2, 16, 16))
+          )
+          (pos_embed): Embedding(2304, 1024)
+          (rotary_pos_emb): Qwen3VLVisionRotaryEmbedding()
+          (blocks): ModuleList(
+            (0-23): 24 x Qwen3VLVisionBlock(
+              (norm1): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+              (norm2): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+              (attn): Qwen3VLVisionAttention(
+                (qkv): Linear(in_features=1024, out_features=3072, bias=True)
+                (proj): Linear(in_features=1024, out_features=1024, bias=True)
+              )
+              (mlp): Qwen3VLVisionMLP(
+                (linear_fc1): Linear(in_features=1024, out_features=4096, bias=True)
+                (linear_fc2): Linear(in_features=4096, out_features=1024, bias=True)
+                (act_fn): GELUTanh()
+              )
+            )
+          )
+          (merger): Qwen3VLVisionPatchMerger(
+            (norm): LayerNorm((1024,), eps=1e-06, elementwise_affine=True)
+            (linear_fc1): Linear(in_features=4096, out_features=4096, bias=True)
+            (act_fn): GELU(approximate='none')
+            (linear_fc2): Linear(in_features=4096, out_features=2048, bias=True)
+          )
+          (deepstack_merger_list): ModuleList(
+            (0-2): 3 x Qwen3VLVisionPatchMerger(
+              (norm): LayerNorm((4096,), eps=1e-06, elementwise_affine=True)
+              (linear_fc1): Linear(in_features=4096, out_features=4096, bias=True)
+              (act_fn): GELU(approximate='none')
+              (linear_fc2): Linear(in_features=4096, out_features=2048, bias=True)
+            )
+          )
+        )
+        (language_model): Qwen3VLTextModel(
+          (embed_tokens): Embedding(151936, 2048)
+          (layers): ModuleList(
+            (0-27): 28 x Qwen3VLTextDecoderLayer(
+              (self_attn): Qwen3VLTextAttention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2048, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2048, out_features=8, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=8, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2048, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2048, out_features=8, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=8, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (v_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2048, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2048, out_features=8, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=8, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2048, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2048, out_features=8, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=8, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): Qwen3VLTextRMSNorm((128,), eps=1e-06)
+                (k_norm): Qwen3VLTextRMSNorm((128,), eps=1e-06)
+              )
+              (mlp): Qwen3VLTextMLP(
+                (gate_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2048, out_features=6144, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2048, out_features=8, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=8, out_features=6144, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (up_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2048, out_features=6144, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2048, out_features=8, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=8, out_features=6144, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (down_proj): lora.Linear(
+                  (base_layer): Linear(in_features=6144, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=6144, out_features=8, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=8, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (act_fn): SiLUActivation()
+              )
+              (input_layernorm): Qwen3VLTextRMSNorm((2048,), eps=1e-06)
+              (post_attention_layernorm): Qwen3VLTextRMSNorm((2048,), eps=1e-06)
+            )
+          )
+          (norm): Qwen3VLTextRMSNorm((2048,), eps=1e-06)
+          (rotary_emb): Qwen3VLTextRotaryEmbedding()
+        )
+      )
+      (lm_head): Linear(in_features=2048, out_features=151936, bias=False)
+    )
+  )
+)
+[INFO:swift] model_parameter_info: PeftModelForCausalLM: 2136.2483M Params (8.7163M Trainable [0.4080%]), 0.0002M Buffers.
+[INFO:swift] use_reentrant: True
+[INFO:swift] The logging file will be saved in: /home/ubuntu/output/step2_dry/v0-20261204-120817/logging.jsonl
+[INFO:swift] Successfully registered post_encode hook: ['PeftModelForCausalLM'].
+Train:   0%|          | 0/5 [00:00<?, ?it/s][INFO:swift] use_logits_to_keep: True
+/home/ubuntu/venv/lib/python3.10/site-packages/torch/utils/checkpoint.py:87: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+Train:  20%|██        | 1/5 [00:08<00:33,  8.27s/it]                                                    Train:  20%|██        | 1/5 [00:08<00:33,  8.27s/it]Train:  20%|██        | 1/5 [00:08<00:33,  8.27s/it]Train:  40%|████      | 2/5 [00:15<00:22,  7.56s/it]                                                    Train:  40%|████      | 2/5 [00:15<00:22,  7.56s/it]Train:  40%|████      | 2/5 [00:15<00:22,  7.56s/it]Train:  60%|██████    | 3/5 [00:22<00:14,  7.29s/it]                                                    Train:  60%|██████    | 3/5 [00:22<00:14,  7.29s/it]Train:  60%|██████    | 3/5 [00:22<00:14,  7.29s/it]Train:  80%|████████  | 4/5 [00:29<00:07,  7.26s/it]                                                    Train:  80%|████████  | 4/5 [00:29<00:07,  7.26s/it]Train:  80%|████████  | 4/5 [00:29<00:07,  7.26s/it]Train: 100%|██████████| 5/5 [00:37<00:00,  7.47s/it]                                                    Train: 100%|██████████| 5/5 [00:37<00:00,  7.47s/it]Train: 100%|██████████| 5/5 [00:37<00:00,  7.47s/it][INFO:swift] Saving model checkpoint to /home/ubuntu/output/step2_dry/v0-20261204-120817/checkpoint-5
+                                                    Train: 100%|██████████| 5/5 [00:37<00:00,  7.47s/it]Train: 100%|██████████| 5/5 [00:37<00:00,  7.47s/it]Train: 100%|██████████| 5/5 [00:37<00:00,  7.54s/it]
+[INFO:swift] last_model_checkpoint: /home/ubuntu/output/step2_dry/v0-20261204-120817/checkpoint-5
+[INFO:swift] best_model_checkpoint: None
+[INFO:swift] images_dir: /home/ubuntu/output/step2_dry/v0-20261204-120817/images
+[INFO:swift] End time of running main: 2026-12-04 12:09:02.833809
+{'loss': '0.2604', 'grad_norm': '1.802', 'learning_rate': '9.045e-05', 'token_acc': '0.9608', 'epoch': '0.16', 'global_step/max_steps': '1/5', 'elapsed_time': '8s', 'remaining_time': '33s', 'memory(GiB)': '7.56', 'train_speed(s/it)': '8.272'}
+{'loss': '0.2286', 'grad_norm': '1.567', 'learning_rate': '6.545e-05', 'token_acc': '0.9661', 'epoch': '0.32', 'global_step/max_steps': '2/5', 'elapsed_time': '15s', 'remaining_time': '23s', 'memory(GiB)': '7.56', 'train_speed(s/it)': '7.663'}
+{'loss': '0.1404', 'grad_norm': '0.9568', 'learning_rate': '3.455e-05', 'token_acc': '0.9781', 'epoch': '0.48', 'global_step/max_steps': '3/5', 'elapsed_time': '22s', 'remaining_time': '15s', 'memory(GiB)': '7.56', 'train_speed(s/it)': '7.434'}
+{'loss': '0.09785', 'grad_norm': '0.6324', 'learning_rate': '9.55e-06', 'token_acc': '0.9801', 'epoch': '0.64', 'global_step/max_steps': '4/5', 'elapsed_time': '30s', 'remaining_time': '7s', 'memory(GiB)': '7.56', 'train_speed(s/it)': '7.38'}
+{'loss': '0.08084', 'grad_norm': '0.513', 'learning_rate': '0', 'token_acc': '0.9827', 'epoch': '0.8', 'global_step/max_steps': '5/5', 'elapsed_time': '37s', 'remaining_time': '0s', 'memory(GiB)': '9.39', 'train_speed(s/it)': '7.474'}
+{'train_runtime': '37.71', 'train_samples_per_second': '2.121', 'train_steps_per_second': '0.133', 'train_loss': '0.1616', 'epoch': '0.8', 'global_step/max_steps': '5/5', 'elapsed_time': '38s', 'remaining_time': '0s', 'memory(GiB)': '9.39', 'train_speed(s/it)': '7.54'}

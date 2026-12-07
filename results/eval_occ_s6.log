@@ -1,0 +1,10 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights:   0%|          | 1/625 [00:00<01:12,  8.55it/s]Loading weights:   6%|▌         | 37/625 [00:00<00:02, 198.80it/s]Loading weights:  13%|█▎        | 82/625 [00:00<00:01, 307.02it/s]Loading weights:  20%|██        | 125/625 [00:00<00:01, 346.45it/s]Loading weights:  26%|██▌       | 164/625 [00:00<00:01, 340.98it/s]Loading weights:  33%|███▎      | 207/625 [00:00<00:01, 363.54it/s]Loading weights:  39%|███▉      | 246/625 [00:00<00:01, 368.82it/s]Loading weights:  45%|████▌     | 284/625 [00:00<00:00, 370.05it/s]Loading weights:  57%|█████▋    | 354/625 [00:00<00:00, 468.93it/s]Loading weights:  77%|███████▋  | 480/625 [00:01<00:00, 702.32it/s]Loading weights:  97%|█████████▋| 605/625 [00:01<00:00, 854.21it/s]Loading weights: 100%|██████████| 625/625 [00:01<00:00, 524.59it/s]
+
+===== step6混合-遮挡 (20 样本) =====
+| 模型 | 格式 | L1抄写 | L2结构 | L3计算 |
+|---|---|---|---|---|
+| step6混合-遮挡 | 20/20 | 99.4% | 100.0% | 100.0% |
+L1明细: {'platform': '20/20', 'name': '19/20', 'phone': '20/20', 'order_id': '20/20', 'bill_no': '20/20', 'pickup_no': '20/20', 'order_time': '20/20', 'fulfill_time': '20/20', 'remark': '20/20'}
+L2明细: {'items_cnt': '20/20', 'items_names': '20/20', 'extras': '20/20', 'fees': '20/20'}
+L3明细: {'original': '20/20', 'discount': '20/20', 'paid': '20/20', 'paid_check': '20/20'}

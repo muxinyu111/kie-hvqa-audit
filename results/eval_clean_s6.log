@@ -1,0 +1,10 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights:   1%|▏         | 9/625 [00:00<00:06, 88.85it/s]Loading weights:   9%|▉         | 55/625 [00:00<00:02, 280.47it/s]Loading weights:  17%|█▋        | 104/625 [00:00<00:01, 362.01it/s]Loading weights:  25%|██▌       | 157/625 [00:00<00:01, 414.80it/s]Loading weights:  32%|███▏      | 203/625 [00:00<00:00, 427.56it/s]Loading weights:  41%|████      | 257/625 [00:00<00:00, 456.46it/s]Loading weights:  48%|████▊     | 303/625 [00:00<00:00, 447.48it/s]Loading weights:  72%|███████▏  | 453/625 [00:00<00:00, 769.10it/s]Loading weights:  96%|█████████▋| 602/625 [00:00<00:00, 985.31it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 633.22it/s]
+
+===== step6混合-干净 (20 样本) =====
+| 模型 | 格式 | L1抄写 | L2结构 | L3计算 |
+|---|---|---|---|---|
+| step6混合-干净 | 20/20 | 100.0% | 100.0% | 100.0% |
+L1明细: {'platform': '20/20', 'name': '20/20', 'phone': '20/20', 'order_id': '20/20', 'bill_no': '20/20', 'pickup_no': '20/20', 'order_time': '20/20', 'fulfill_time': '20/20', 'remark': '20/20'}
+L2明细: {'items_cnt': '20/20', 'items_names': '20/20', 'extras': '20/20', 'fees': '20/20'}
+L3明细: {'original': '20/20', 'discount': '20/20', 'paid': '20/20', 'paid_check': '20/20'}

@@ -1,0 +1,12 @@
+# 核心框架（装法见 README 快速开始，torch 版本必须匹配驱动）
+ms-swift>=3.7
+modelscope
+faker
+pillow
+
+# torch 单独装（PyPI 默认版本可能与驱动不匹配）：
+# pip install "torch==2.6.0+cu124" "torchvision==0.21.0+cu124" \
+#   -f https://mirrors.aliyun.com/pytorch-wheels/cu124/ \
+#   -i https://repo.huaweicloud.com/repository/pypi/simple
+
+# transformers / accelerate / peft / datasets 等由 ms-swift 自动带
