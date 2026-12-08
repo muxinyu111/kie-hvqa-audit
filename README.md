@@ -1,7 +1,7 @@
 # 多模态文档信息抽取：OCR 幻觉基准审计 + 中文票据解析（Qwen3-VL LoRA，单卡 12G 可跑）
 
 > 一个人、一张 RTX 3080 Ti（12G）完成全部实验。两个子项目，共用的技术是 Qwen3-VL-2B/4B + LoRA 微调 + 程序合成带真值的数据 + 自建评测脚本。
-> 子项目一（KIE-HVQA 审计与再评测）是重点；子项目二（中文票据解析）是最初的练习。
+> 子项目一（KIE-HVQA 审计与再评测）是重点；子项目三（对齐训练修复拒识）是它的延伸；子项目二（中文票据解析）是最初的练习。
 > 仓库里的每个数字都能用 `scripts/` 从原始输出复算。没做成的、负面结果，照实写。
 
 ## 子项目一：KIE-HVQA 审计与再评测
@@ -49,6 +49,15 @@ wild 子集筛出的 55 条、card/ocrbench 筛出的 21 条可疑样本已全�
 - **few-shot**（`kie_run_fewshot.py`）：两个合成例子就让解析失败从 120 条降到 6 条、Avg 到 32.2%。但它学会了格式，没学会拒识：标注为不够清晰的 167 个字符，一个都没标出来。
 - **免训练的"多次读取一致性"**（`kie_multi_read.py` + `kie_consistency.py`）：让模型对同一张图读 9 次，把每次读取对齐，不稳的字符标成"看不清"。**不成立，2B 和 4B 都一样**：标注为不够清晰的字符里，56%（2B）和 62%（4B）被模型每次都读成同一个字符，按稳定性标出来的字符查准率只有 1%～8%。原因是人的视觉判断和模型的把握程度不是一回事，模型可以靠上下文把被遮挡的字符认对，而且认得很自信。
 
+## 子项目三：对齐训练修复拒识行为（可验证奖励，RFT/DPO/KTO 阶梯）
+
+审计发现"看不清还硬编"之后的问题：**对齐训练能不能修它、哪种奖励形式有效**。预注册判分与判据（[`docs/对齐训练-预注册.md`](docs/对齐训练-预注册.md)）在采样前锁死；完整结果与根因分析见 [`docs/对齐训练报告.md`](docs/对齐训练报告.md)。
+
+- **做法**：复用子项目一的评测栈作程序化奖励（判分与 `kie_eval.py` 逐字同构），SFT v2 在 1500 条收据版式样本上每条采 8 个输出，按预注册公式构出 672 个偏好对，RFT → DPO（+3 消融 +1 探索臂）→ KTO 全阶梯，起点与参考模型均为冻结的 SFT v2。
+- **主结果**（真基准，725 条合并池配对自助 4000 次做显著性）：拒识**查全**率随训练剂量可靠上涨（16.2% → 26.9% → 35.3%），Avg 全程不降（2ep 配置显著 +1.5）；但**查准率（主指标，基线 10.2%）没有配置达到 ≥20% 的成功判据**，且随剂量显著下滑（池查准 −7.6 ~ −13.9）。
+- **根因（本轮的核心结论）**：奖励方向决定行为改变方向。判分函数的拒识加成只含查全项，而自采样闭环（RFT 的 Final==1.0 筛选、chosen/rejected 构对）天然不产生"惩罚误报"的梯度——beta、筛对、换训练目标（KTO）都救不回来。**要修查准需要反误报奖励项或外部示范者**，这也是对论文 GPT-4o 蒸馏路线优势的机制层解释。
+- 复现链：`scripts/alignment/`（采样→判分构对→训练→固定评测轮→显著性）；数据在 `data/alignment/`（672 偏好对 + RFT/KTO 集）；逐样本结果在 `results/alignment/`。
+
 ## 子项目二：中文票据解析流水线
 
 把外卖小票、自提单解析成结构化 JSON。schema 三层：L1 抄写（原样取字段）、L2 结构（条目归属、做法配料）、L3 计算（合计核对）。设计决策见 [`docs/schema-v1.md`](docs/schema-v1.md)。
@@ -72,6 +81,8 @@ wild 子集筛出的 55 条、card/ocrbench 筛出的 21 条可疑样本已全�
 ├── 多模态OPD项目-主线路线图.md          ← 最初的十周路线图，部分计划已调整
 ├── docs/
 │   ├── kie-hvqa-调研.md                 ← KIE-HVQA 审计：9 类问题 + 证据 + 数据集取舍
+│   ├── 对齐训练-预注册.md               ← 对齐训练：判分/判据/显著性规则（采样前锁死+偏离记录）
+│   ├── 对齐训练报告.md                  ← 对齐训练主结果、根因分析、与 GRPO 路线对照
 │   ├── schema-v1.md                     ← 票据 schema v1.1（决策 D1~D13）
 │   └── step3-4-详解与时间账.md
 ├── scripts/
@@ -89,6 +100,13 @@ wild 子集筛出的 55 条、card/ocrbench 筛出的 21 条可疑样本已全�
 │   ├── check_train_tokens.py            ← 检查样本有没有被 max_length 截断
 │   ├── kie_status.sh                    ← 查看长任务进度
 │   └── plot_kie_loss.py / plot_kie_ladder.py / plot_kie_curve.py / make_contact_sheet.py
+│   │  对齐训练（子项目三）
+│   ├── alignment/build_pairs.py         ← 采样 + 预注册判分 + 偏好对构造（--fp-penalty 为修正轮）
+│   ├── alignment/make_requests.py       ← 训练集抽样生成采样请求（种子 2026）
+│   ├── alignment/train_rft.sh / train_dpo.sh / train_kto.sh
+│   ├── alignment/run_eval_round.sh      ← 固定评测轮：合成300 + 真基准425 × 三提示
+│   ├── alignment/kie_per_sample.py      ← 评测输出 → 逐样本指标（对接显著性）
+│   └── alignment/bootstrap_compare.py   ← 查准率配对自助显著性（协议同 kie_bootstrap.py）
 │   │  票据解析
 │   ├── gen_synthetic.py                 ← 合成票据（图片 + 真值同步产出）
 │   ├── train_step2.sh / run_step3.sh    ← 训练命令（先试跑再正式）
@@ -100,11 +118,13 @@ wild 子集筛出的 55 条、card/ocrbench 筛出的 21 条可疑样本已全�
 │   ├── synthetic/                      ← 100 条合成票据
 │   ├── degen_train/                    ← KIE-HVQA 用的合成训练集 6000 张（种子 11）
 │   ├── degen_test/                     ← 留出集 500 张（种子 12）
-│   └── degen_fewshot/                  ← few-shot 的两个例子（种子 99）
+│   ├── degen_fewshot/                  ← few-shot 的两个例子（种子 99）
+│   └── alignment/                      ← 偏好对 672 + RFT/KTO 集 + 构对统计（v1 预注册 + v2 修正轮）
 └── results/
     ├── kie-轻量基线.md                  ← 主报告：阶梯、SFT、few-shot、一致性
     ├── kie-hvqa-基线.md                 ← 基座 2B/4B 三种提示
     ├── kie/                             ← 原始输出、剔除清单、训练日志、图
+    ├── alignment/                       ← 对齐训练逐样本结果（8 个评测轮 + 基线）
     └── step1-baseline.md 等             ← 票据各阶段成绩单
 ```
 
